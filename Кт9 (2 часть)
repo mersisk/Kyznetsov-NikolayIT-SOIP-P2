@@ -1,0 +1,113 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+/*Task 1 */
+class Program
+{
+    static void SwapWithoutRef(int a, int b)
+    {
+        int temp = a;
+        a = b;
+        b = temp;
+         Console.WriteLine("Внутри SwapWithoutRef: a = " + a + ", b = " + b);
+    }
+    static void SwapWithRef(ref int a, ref int b)
+{
+    int temp = a;
+    a = b;
+    b = temp;
+
+    Console.WriteLine("Внутри SwapWithRef: a = " + a + ", b = " + b);
+
+}
+static void Main()
+{
+    int x = 5;
+    int y = 10;
+
+
+    Console.WriteLine("Исходные значения: x = " + x + ", y = " + y);
+    SwapWithoutRef(x, y);
+    Console.WriteLine("После SwapWithoutRef: x = " + x + ", y = " + y);
+    Console.WriteLine();
+    SwapWithRef(ref x, ref y);
+    Console.WriteLine("После SwapWithRef: x = " + x + ", y = " + y);
+}
+}
+
+
+ /* Task 2*/class Person
+{
+    public string Name;
+    public int Age;
+
+    public Person(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+
+    public void PrintInfo()
+    {\
+        Console.WriteLine("Name: " + Name + ", Age: " + Age);
+    }
+}
+
+class Program
+{
+    static void ResetPersonWithoutRef(Person? person)
+    {
+        person = null;
+
+        Console.WriteLine("Внутри ResetPersonWithoutRef: person установлен в null."
+        );
+    }
+
+    static void ResetPersonWithRef(ref Person? person)
+    {
+        person = null;
+
+        Console.WriteLine("Внутри ResetPersonWithRef: person установлен в null."
+        );
+    }
+
+    static void Main()
+    {
+        Person person1 = new Person("Алексей", 30);
+        Person? person2 = new Person("Мария", 25);
+
+        Console.WriteLine("Исходные данные:");
+        
+        person1.PrintInfo();
+
+        person2.PrintInfo();
+
+        Console.WriteLine();
+        Console.WriteLine("---
+Попытка сброса БЕЗ ref ---");
+
+        ResetPersonWithoutRef(person1)
+        Console.Write("person1 не null: ");
+ 
+     Console.WriteLine();
+        Console.WriteLine("--- Попытка сброса С ref ---");
+\
+        ResetPersonWithRef(ref person2);
+
+       if (person2 == null)
+        {
+
+            Console.WriteLine("person2 is null : Name: null, Age: null;");
+            
+        }
+
+
+        Console.WriteLine();
+        Console.WriteLine("--- Изменение состояния объекта (без ref) ---");
+
+        person1.Name = "Петр";
+        person1.PrintInfo();
+    }
+}
